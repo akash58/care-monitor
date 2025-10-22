@@ -32,7 +32,7 @@
         <div class="products-grid">
           <mat-card *ngFor="let item of items()" class="product-card">
             <mat-card-header>
-              <mat-card-title class="trim-text-title">{{ item.title }}</mat-card-title>
+              <mat-card-title class="trim-text-title">{{ item.id }} - {{ item.title }}</mat-card-title>
             </mat-card-header>
             <mat-card-content>
               <p class="description">{{ item.description }}</p>
