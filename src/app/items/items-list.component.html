@@ -1,0 +1,51 @@
+<div class="items-container">
+  <mat-card class="items-card">
+    <div class="align-item-class">
+      <div>
+        <button mat-button (click)="goToDashboard()">
+          <mat-icon>arrow_back</mat-icon>
+          Back to Dashboard
+        </button>
+      </div>
+    </div>
+    
+    <mat-card-content>
+      @if(loading()){
+        <div class="loading-container">
+          <div>
+            <mat-spinner diameter="50"></mat-spinner>
+          </div>
+          <p>Loading Lists...</p>
+        </div>
+      }
+      @if(error()){
+        <div class="error-container">
+          <mat-icon color="warn" class="error-icon">error_outline</mat-icon>
+          <p class="error-message">{{ error() }}</p>
+          <button mat-raised-button color="primary" (click)="reloadItems()">
+            <mat-icon>refresh</mat-icon>
+            Retry
+          </button>
+        </div>
+      }
+      @if(!loading() && !error()){
+        <div class="products-grid">
+          <mat-card *ngFor="let item of items()" class="product-card">
+            <mat-card-header>
+              <mat-card-title class="trim-text-title">{{ item.title }}</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p class="description">{{ item.description }}</p>
+            </mat-card-content>
+          </mat-card>
+          @if(items().length === 0){
+            <div class="no-items">
+              <mat-icon>inventory_2</mat-icon>
+              <p>No products available</p>
+            </div>
+          }
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
