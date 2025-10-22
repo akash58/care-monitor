@@ -1,3 +1,8 @@
+# Clone app first and then use below cmd to install all dependecy
+```bash
+npm install or npm install --f
+```
+
 # CareMonitor
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.1.
@@ -57,3 +62,14 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+
+# Used approach
+* created login page
+* created dashboard page
+* created item-list page using lazy loading
+* created interceptor
+* created service for api call
+* created authguard for authrization
+* used signal store for state management 
